@@ -287,4 +287,3 @@ For support or questions:
 
 ---
 
-**Built with ❤️ for WasteZero - Smart Waste Pickup & Recycling Platform**
