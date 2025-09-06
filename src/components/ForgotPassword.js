@@ -9,6 +9,7 @@ const ForgotPassword = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [userEmail, setUserEmail] = useState('');
   const [otpExpiry, setOtpExpiry] = useState(null);
+  const [verifiedOtp, setVerifiedOtp] = useState('');
   
   const {
     register,
@@ -56,6 +57,7 @@ const ForgotPassword = () => {
       });
       
       if (response.data.success) {
+  setVerifiedOtp(data.otp); // Store the verified OTP
         setCurrentStep('newPassword');
         toast.success('OTP verified successfully!');
         reset();
@@ -79,7 +81,7 @@ const ForgotPassword = () => {
     try {
       const response = await axios.post('/api/auth/reset-password', {
         email: userEmail,
-        otp: otp,
+        otp: verifiedOtp,
         newPassword: data.newPassword
       });
       
